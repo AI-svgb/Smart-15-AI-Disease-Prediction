@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+ <title>AI Health Checker</title>
+
+ <link rel="stylesheet"
+ href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+ <h1>✚ AI Health Checker</h1>
+ <p>Smart 15-Symptom Analysis System</p>
+</header>
+
+<main class="container">
+
+ <h2>How are you feeling today?</h2>
+
+ <p class="subtitle">
+ Select Yes or No for each symptom.
+ </p>
+
+ {% set emojis = {
+ 'fever': '🌡️',
+ 'fatigue': '😴',
+ 'body_pain': '💪',
+ 'cough': '😷',
+ 'cold': '🤧',
+ 'headache': '🤕',
+ 'sore_throat': '🗣️',
+ 'nausea': '🤢',
+ 'vomiting': '🤮',
+ 'diarrhea': '🚽',
+ 'stomach_pain': '🫃',
+ 'dizziness': '😵',
+ 'chills': '🥶',
+ 'sneezing': '🤧',
+ 'loss_of_appetite': '🍽️'
+ } %}
+
+ <form action="/predict" method="POST">
+
+ <div class="symptom-grid">
+
+ {% for symptom in symptoms %}
+
+ <div class="symptom">
+
+ <label for="{{ symptom }}">
+ <span class="emoji">
+ {{ emojis.get(symptom, '🩺') }}
+ </span>
+
+ {{ symptom.replace('_', ' ').title() }}
+ </label>
+
+ <select name="{{ symptom }}"
+ id="{{ symptom }}" required>
+
+ <option value="">Select</option>
+ <option value="1">Yes</option>
+ <option value="0">No</option>
+
+ </select>
+
+ </div>
+
+ {% endfor %}
+
+ </div>
+
+ <button type="submit">
+ 🔍 Predict Symptom Pattern
+ </button>
+
+ </form>
+
+ {% if prediction %}
+ <div class="result">
+
+ <h3>🤖 AI Prediction Result</h3>
+
+ <p>{{ prediction }}</p>
+
+ <small>
+ Educational demonstration only.
+ This is not a medical diagnosis.
+ </small>
+
+ </div>
+ {% endif %}
+
+ {% if error %}
+ <div class="result">
+ <h3>Something went wrong</h3>
+ <p>{{ error }}</p>
+ </div>
+ {% endif %}
+
+ <button class="reset-button"
+ onclick="window.location.href='/'">
+ ↻ Reset
+ </button>
+
+ <p class="note">
+ Disclaimer: This AI project is for educational purposes.
+ It cannot diagnose diseases or replace professional
+ medical advice.
+ </p>
+
+</main>
+
+<footer>
+ AI Disease Prediction System | School Project
+</footer>
+
+</body>
+</html>
