@@ -1,0 +1,165 @@
+* {
+ box-sizing: border-box;
+}
+
+body {
+ margin: 0;
+ font-family: Arial, sans-serif;
+ background: #eef6f8;
+ color: #203746;
+}
+
+header {
+ background: linear-gradient(135deg, #087f8c, #07566b);
+ color: white;
+ text-align: center;
+ padding: 30px 15px;
+}
+
+header h1 {
+ margin: 0;
+ font-size: 30px;
+}
+
+header p {
+ font-size: 16px;
+}
+
+.container {
+ background: white;
+ max-width: 850px;
+ margin: 35px auto;
+ padding: 30px;
+ border-radius: 18px;
+ box-shadow: 0 5px 25px #00000015;
+}
+
+h2 {
+ color: #087f8c;
+ text-align: center;
+}
+
+.subtitle {
+ text-align: center;
+ color: #667;
+ margin-bottom: 30px;
+}
+
+.symptom-grid {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 15px;
+}
+
+.symptom {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 10px;
+ padding: 15px;
+ background: #f3f9fa;
+ border: 1px solid #dcebed;
+ border-radius: 10px;
+ transition: 0.2s;
+}
+
+.symptom:hover {
+ background: #e5f4f5;
+ border-color: #087f8c;
+}
+
+.symptom label {
+ font-weight: bold;
+ font-size: 14px;
+}
+
+.emoji {
+ font-size: 20px;
+ margin-right: 5px;
+}
+
+select {
+ padding: 10px;
+ border: 1px solid #b5d5d9;
+ border-radius: 8px;
+ background: white;
+ width: 100px;
+ cursor: pointer;
+}
+
+button {
+ width: 100%;
+ padding: 15px;
+ margin-top: 25px;
+ background: #087f8c;
+ color: white;
+ border: none;
+ border-radius: 10px;
+ font-size: 17px;
+ cursor: pointer;
+}
+
+button:hover {
+ background: #05636d;
+}
+
+.result {
+ margin-top: 25px;
+ padding: 22px;
+ background: #e5f6f3;
+ border-left: 5px solid #087f8c;
+ border-radius: 10px;
+ text-align: center;
+}
+
+.result h3 {
+ color: #087f8c;
+}
+
+.result p {
+ font-size: 20px;
+ font-weight: bold;
+}
+
+.result small {
+ color: #667;
+}
+
+.reset-button {
+ background: #526b75;
+ margin-top: 12px;
+}
+
+.reset-button:hover {
+ background: #354c55;
+}
+
+.note {
+ color: #777;
+ font-size: 12px;
+ text-align: center;
+ margin-top: 25px;
+ line-height: 1.6;
+}
+
+footer {
+ text-align: center;
+ padding: 15px;
+ color: #667;
+ font-size: 13px;
+}
+
+@media (max-width: 600px) {
+ .container {
+ margin: 15px;
+ padding: 20px;
+ }
+
+ .symptom-grid {
+ grid-template-columns: 1fr;
+ }
+
+ header h1 {
+ font-size: 25px;
+ }
+}
